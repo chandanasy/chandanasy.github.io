@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Design tokens — every colour, size and space used on the site.
+   Dark is the default; light overrides below. Keep --bg in sync with
+   ThemeToggle.jsx and the inline script in index.html.
+   ========================================================================== */
+
+:root {
+  /* Type */
+  --font: 'Courier Prime', 'Courier New', Courier, monospace;
+  /* Book spines and covers use a traditional bookbinder's serif. */
+  --font-book: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+
+  --fs-name: clamp(1.875rem, 1rem + 4.5vw, 4.5rem); /* 30 → 72px */
+  --fs-h2: clamp(1.75rem, 1rem + 2.4vw, 2.625rem); /* 28 → 42px */
+  --fs-h3: clamp(1.375rem, 1rem + 1.6vw, 1.9375rem); /* 22 → 31px */
+  --fs-body: clamp(1.1875rem, 0.8rem + 1.6vw, 1.875rem); /* 19 → 30px */
+  --fs-nav: clamp(0.875rem, 0.4rem + 1.3vw, 1.5625rem); /* 14 → 25px */
+  --fs-meta: clamp(1.0625rem, 0.75rem + 1.1vw, 1.5rem); /* 17 → 24px */
+  --leading: 1.65;
+
+  /* Layout */
+  --measure: 1080px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section-gap: clamp(56px, 9vw, 104px);
+  --para-gap: clamp(18px, 12px + 1.2vw, 24px);
+  --header-h: clamp(64px, 50px + 2.4vw, 84px);
+  /* Spacing inside sections, scaled with the type. */
+  --space-s: clamp(6px, 3px + 0.5vw, 10px);
+  --space-m: clamp(20px, 12px + 1.4vw, 32px);
+  --space-l: clamp(28px, 16px + 2.2vw, 48px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --t-fast: 150ms;
+  --t: 250ms;
+
+  /* Dark — a dim reading room */
+  --bg: #161412;
+  --text: #f2e8d8;
+  --text-muted: #b8ada0;
+  --accent: #e88b91;
+  --accent-hover: #f4a9ae;
+  --rule: #514940;
+  --surface: #1f1c19;
+  --backdrop: rgba(10, 8, 6, 0.62);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --selection: rgba(232, 139, 145, 0.28);
+  --grain-opacity: 0.07;
+
+  /* Textures (SVG noise, a few hundred bytes each) */
+  --noise-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-cloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3 .9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-leather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.32' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Walnut: long, low-contrast grain — barely there, so the wood reads matte. */
+  --noise-walnut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='220'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .07' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .03 0 0 0 0 .01 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  /* Light — butter-yellow paper */
+  --bg: #f6e7a1;
+  --text: #3a2e12;
+  --text-muted: #6b5a22;
+  --accent: #7a5300;
+  --accent-hover: #5c3e00;
+  --rule: #dcc46a;
+  --surface: #efdc8c;
+  --backdrop: rgba(58, 46, 18, 0.45);
+  --shadow: rgba(58, 46, 18, 0.28);
+  --selection: rgba(122, 83, 0, 0.2);
+  --grain-opacity: 0.09;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Reset + base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--leading);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+
+/* Paper grain — a fixed, barely-there noise layer over everything. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: var(--noise-paper);
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
