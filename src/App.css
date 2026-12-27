@@ -835,7 +835,7 @@
   margin: var(--space-l) 0 var(--space-l);
 }
 .article-title {
-  font-size: clamp(2.125rem, 1rem + 3.9vw, 3.75rem);
+  font-size: clamp(1.875rem, 1rem + 3vw, 3rem);
   line-height: 1.2;
 }
 .article-meta {

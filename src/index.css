@@ -10,12 +10,12 @@
   /* Book spines and covers use a traditional bookbinder's serif. */
   --font-book: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 
-  --fs-name: clamp(1.875rem, 1rem + 4.5vw, 4.5rem); /* 30 → 72px */
-  --fs-h2: clamp(1.75rem, 1rem + 2.4vw, 2.625rem); /* 28 → 42px */
-  --fs-h3: clamp(1.375rem, 1rem + 1.6vw, 1.9375rem); /* 22 → 31px */
-  --fs-body: clamp(1.1875rem, 0.8rem + 1.6vw, 1.875rem); /* 19 → 30px */
-  --fs-nav: clamp(0.875rem, 0.4rem + 1.3vw, 1.5625rem); /* 14 → 25px */
-  --fs-meta: clamp(1.0625rem, 0.75rem + 1.1vw, 1.5rem); /* 17 → 24px */
+  --fs-name: clamp(1.875rem, 1rem + 3.5vw, 3.625rem); /* 30 → 58px */
+  --fs-h2: clamp(1.5rem, 0.9rem + 1.8vw, 2.125rem); /* 24 → 34px */
+  --fs-h3: clamp(1.25rem, 0.9rem + 1.2vw, 1.5625rem); /* 20 → 25px */
+  --fs-body: clamp(1.0625rem, 0.8rem + 1vw, 1.375rem); /* 17 → 22px */
+  --fs-nav: clamp(0.875rem, 0.55rem + 0.9vw, 1.1875rem); /* 14 → 19px */
+  --fs-meta: clamp(0.9375rem, 0.75rem + 0.6vw, 1.09375rem); /* 15 → 17.5px */
   --leading: 1.65;
 
   /* Layout */
